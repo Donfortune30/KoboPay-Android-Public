@@ -96,6 +96,8 @@ class ReceiptSharingTest {
     fun depositReceiptNeverThrowsOnAnEmptyPayload() {
         val text = depositReceiptText(null, null, generatedAt = generatedAt)
         assertTrue(text.contains("Reference: unknown"))
+        assertTrue(text.contains("Status: Unknown"))
+        assertTrue(text.contains("Detail: UNKNOWN"))
         assertTrue(text.contains(RECEIPT_FOOTER))
     }
 
