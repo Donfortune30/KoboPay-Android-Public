@@ -40,7 +40,7 @@ private fun amountLabel(amountKobo: String?): String =
 
 private fun depositSection(deposit: DepositDto?, evidence: DepositEvidenceDto?): List<String> {
     val amount = evidence?.amountKobo ?: deposit?.amountKobo
-    val status = evidence?.status ?: deposit?.status
+    val status = evidence?.status ?: deposit?.status ?: "UNKNOWN"
     val expired = evidence?.expiredByTime ?: deposit?.isExpired ?: false
     val lines = mutableListOf(
         "Amount: ${amountLabel(amount)}",
