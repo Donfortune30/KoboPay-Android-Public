@@ -45,6 +45,10 @@ sealed interface AuthEvent {
     data object LoggedOut : AuthEvent
 }
 
+private const val MAX_LOGIN_ATTEMPTS = 3
+private const val LOGIN_BACKOFF_BASE_MS = 1000L
+private const val LOGIN_BACKOFF_MAX_MS = 10_000L
+
 class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AuthUiState())
@@ -211,16 +215,6 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
             "KoboPay's servers are temporarily unavailable. Please try again shortly."
         else -> result.message
     }
-
-    /** Maximum number of login retry attempts before presenting a final error. */
-    private const val MAX_LOGIN_ATTEMPTS = 3
-
-    /** Base delay in milliseconds for exponential backoff. */
-    private const val LOGIN_BACKOFF_BASE_MS = 1000L
-
-    /** Maximum backoff delay in milliseconds. */
-    private const val LOGIN_BACKOFF_MAX_MS = 10_000L
-
 
     fun register(fullName: String, phone: String, email: String, password: String) {
         if (_uiState.value.isLoading) return
